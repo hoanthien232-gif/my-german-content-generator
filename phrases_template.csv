@@ -1,0 +1,4 @@
+german_text,english_text,tags,level,examples,notes,scenario
+Guten Morgen,Good morning,"greetings,daily",A1,,,You want to greet someone first thing in the morning.
+Ich haette gern einen Kaffee bitte.,I would like a coffee please.,"cafe,ordering",A1,Ich haette gern einen Tee bitte.,Use with menu items,You are at a cafe counter and want to order a coffee.
+Entschuldigung wo ist die Toilette?,Excuse me where is the bathroom?,"navigation,public",A1,,Common in restaurants and shops,You need to find the bathroom in an unfamiliar place.

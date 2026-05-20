@@ -1,0 +1,229 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://german-daily-loop/content_pack.schema.json",
+  "title": "German Daily Loop Content Pack",
+  "description": "Schema for content_pack.json files imported via the admin upload UI. All _note fields are ignored on import.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "pack_name": {
+      "type": "string",
+      "description": "Optional name for the content pack"
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional description"
+    },
+    "phrases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "german_text",
+          "english_text"
+        ],
+        "properties": {
+          "german_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "english_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tags": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "A1",
+              "A2",
+              "B1",
+              "B2",
+              "C1"
+            ]
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dialogues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "title",
+          "lines"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "topic_tags": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "additionalProperties": true,
+              "required": [
+                "speaker",
+                "german_text",
+                "english_text"
+              ],
+              "properties": {
+                "speaker": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "german_text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "english_text": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "roleplays": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "title",
+          "nodes"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "topic_tags": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "nodes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": true,
+              "required": [
+                "id",
+                "npc_german",
+                "npc_english",
+                "choices"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Unique string ID within this roleplay, e.g. 'start', 'ask_size'"
+                },
+                "is_start": {
+                  "type": "boolean",
+                  "description": "Exactly one node per roleplay must have is_start: true"
+                },
+                "npc_german": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "npc_english": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "choices": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "required": [
+                      "learner_german",
+                      "learner_english"
+                    ],
+                    "properties": {
+                      "learner_german": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "learner_english": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "is_correct": {
+                        "type": "boolean",
+                        "description": "If omitted, first choice in array is implicitly correct"
+                      },
+                      "next_node": {
+                        "type": "string",
+                        "description": "ID of the next node. Omit for terminal choices."
+                      },
+                      "phrase_refs": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "german_text values of phrases this choice practices"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

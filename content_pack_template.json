@@ -1,0 +1,161 @@
+{
+  "_note": "German Daily Loop content pack template. Remove _note fields before importing, or leave them in -- they are ignored. First choice per roleplay node is implicitly correct unless is_correct is set explicitly.",
+  "pack_name": "My Content Pack",
+  "description": "Optional description of this pack",
+  "phrases": [
+    {
+      "_note": "Required: german_text, english_text. Optional: tags (array or comma-string), level (A1/A2/B1/B2/C1), examples (array of German sentences), notes (string).",
+      "german_text": "Guten Morgen",
+      "english_text": "Good morning",
+      "tags": [
+        "greetings",
+        "daily"
+      ],
+      "level": "A1",
+      "examples": [
+        "Guten Morgen! Wie geht es Ihnen?"
+      ],
+      "notes": ""
+    },
+    {
+      "german_text": "Ich haette gern einen Kaffee, bitte.",
+      "english_text": "I would like a coffee, please.",
+      "tags": [
+        "cafe",
+        "ordering",
+        "A1"
+      ],
+      "level": "A1",
+      "examples": [
+        "Ich haette gern einen Tee, bitte."
+      ],
+      "notes": "Use with any menu item"
+    }
+  ],
+  "dialogues": [
+    {
+      "_note": "Required: title, lines (2-6). Each line: speaker (A/B/C), german_text, english_text. At least 2 distinct speakers.",
+      "title": "At the cafe counter",
+      "topic_tags": [
+        "cafe",
+        "ordering"
+      ],
+      "lines": [
+        {
+          "speaker": "A",
+          "german_text": "Guten Tag! Was darf es sein?",
+          "english_text": "Good day! What can I get you?"
+        },
+        {
+          "speaker": "B",
+          "german_text": "Ich haette gern einen Kaffee, bitte.",
+          "english_text": "I would like a coffee, please."
+        },
+        {
+          "speaker": "A",
+          "german_text": "Gross oder klein?",
+          "english_text": "Large or small?"
+        },
+        {
+          "speaker": "B",
+          "german_text": "Gross, bitte. Danke schoen!",
+          "english_text": "Large, please. Thank you very much!"
+        }
+      ]
+    }
+  ],
+  "roleplays": [
+    {
+      "_note": "Required: title, nodes (at least 1 with is_start:true). Each node: id (unique string), npc_german, npc_english, choices (array). First choice per node = correct unless is_correct is explicit. next_node omitted on terminal choices.",
+      "title": "Ordering at a cafe",
+      "topic_tags": [
+        "cafe",
+        "ordering",
+        "A1"
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "is_start": true,
+          "npc_german": "Guten Tag! Was darf es sein?",
+          "npc_english": "Good day! What can I get you?",
+          "choices": [
+            {
+              "learner_german": "Ich haette gern einen Kaffee, bitte.",
+              "learner_english": "I would like a coffee, please.",
+              "phrase_refs": [
+                "Ich haette gern einen Kaffee, bitte."
+              ],
+              "next_node": "ask_size"
+            },
+            {
+              "learner_german": "Wo ist die Toilette?",
+              "learner_english": "Where is the bathroom?",
+              "_note": "Distractor"
+            },
+            {
+              "learner_german": "Auf Wiedersehen!",
+              "learner_english": "Goodbye!",
+              "_note": "Distractor"
+            }
+          ]
+        },
+        {
+          "id": "ask_size",
+          "npc_german": "Gross oder klein?",
+          "npc_english": "Large or small?",
+          "choices": [
+            {
+              "learner_german": "Gross, bitte.",
+              "learner_english": "Large, please.",
+              "next_node": "ask_milk"
+            },
+            {
+              "learner_german": "Ich heisse Maria.",
+              "learner_english": "My name is Maria.",
+              "_note": "Distractor"
+            },
+            {
+              "learner_german": "Wie viel kostet das?",
+              "learner_english": "How much does that cost?",
+              "_note": "Distractor"
+            }
+          ]
+        },
+        {
+          "id": "ask_milk",
+          "npc_german": "Mit Milch oder schwarz?",
+          "npc_english": "With milk or black?",
+          "choices": [
+            {
+              "learner_german": "Mit Milch, bitte.",
+              "learner_english": "With milk, please.",
+              "next_node": "farewell"
+            },
+            {
+              "learner_german": "Das Wetter ist schoen.",
+              "learner_english": "The weather is nice.",
+              "_note": "Distractor"
+            },
+            {
+              "learner_german": "Ich lerne Deutsch.",
+              "learner_english": "I am learning German.",
+              "_note": "Distractor"
+            }
+          ]
+        },
+        {
+          "id": "farewell",
+          "npc_german": "Einen Moment, bitte! Hier ist Ihr Kaffee.",
+          "npc_english": "One moment, please! Here is your coffee.",
+          "choices": [
+            {
+              "learner_german": "Danke schoen!",
+              "learner_english": "Thank you very much!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
